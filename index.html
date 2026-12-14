@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Guillermo López Vargas — Frontend Developer · React &amp; TypeScript</title>
+    <meta
+      name="description"
+      content="Desarrollador Frontend con 7 años de experiencia en React, TypeScript y JavaScript, especializado en aplicaciones de banca y seguros."
+    />
+    <meta name="author" content="Guillermo López Vargas" />
+
+    <!-- Open Graph / redes. La imagen se genera en la fase 4. -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Guillermo López Vargas — Frontend Developer"
+    />
+    <meta
+      property="og:description"
+      content="7 años construyendo aplicaciones web para banca y seguros con React y TypeScript."
+    />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Aplica el tema antes del primer pintado para evitar el parpadeo.
+         El tema por defecto es el oscuro: la preferencia del sistema no
+         decide aquí, a propósito. Solo se usa el claro si el visitante lo
+         eligió antes con el toggle. Si localStorage falla (modo privado),
+         `dark` ya vale true y se queda en oscuro. -->
+    <script>
+      let dark = true
+      try {
+        dark = localStorage.getItem('theme') !== 'light'
+      } catch {}
+      document.documentElement.classList.toggle('dark', dark)
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

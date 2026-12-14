@@ -1,0 +1,155 @@
+/* ---------------------------------------------------------------------------
+   Sistema de movimiento.
+
+   Base: animaciones nativas guiadas por scroll (`animation-timeline`). Corren
+   en el compositor, no tocan el hilo principal y no cuestan JavaScript.
+
+   Reglas que se respetan en todo el archivo:
+   - Solo se animan `transform` y `opacity` (nunca layout).
+   - Todo vive dentro de `prefers-reduced-motion: no-preference`.
+   - Todo vive dentro de `@supports`: sin soporte, el contenido se ve estático
+     y completo. La animación es mejora progresiva, nunca un requisito.
+   - Nunca se secuestra el scroll ni se usa `background-attachment: fixed`
+     (roto en iOS).
+   --------------------------------------------------------------------------- */
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-from, 1.5rem));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes parallax-y {
+  from {
+    transform: translateY(var(--parallax-from, -1.5rem));
+  }
+  to {
+    transform: translateY(var(--parallax-to, 1.5rem));
+  }
+}
+
+@keyframes drift-x {
+  from {
+    transform: translateX(var(--drift-from, 0));
+  }
+  to {
+    transform: translateX(var(--drift-to, -8%));
+  }
+}
+
+/* Compartida: barra de progreso del header y regla de acento de aficiones. */
+@keyframes scale-x-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hobby-wash-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hobby-scan {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(420%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Aparición al entrar en viewport. */
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 30%;
+    }
+
+    /* Escalonado para listas: el retraso se simula abriendo el rango. */
+    .reveal-2 {
+      animation-range: entry 4% cover 38%;
+    }
+
+    .reveal-3 {
+      animation-range: entry 4% cover 46%;
+    }
+
+    /* Parallax vertical: el elemento deriva mientras cruza el viewport. */
+    .parallax-y {
+      animation: parallax-y linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+
+    /* Deriva horizontal para títulos de sección y cintas de texto. */
+    .drift-x {
+      animation: drift-x linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+
+    /* Barra de progreso del header, ligada al scroll del documento. */
+    .scroll-progress {
+      animation: scale-x-in linear both;
+      animation-timeline: scroll(root block);
+      transform-origin: 0 50%;
+    }
+
+    /* Aficiones: el color llega antes que el contenido. El rango se cierra
+       mucho antes que el de `.reveal`, así el acento ya está puesto cuando el
+       texto empieza a subir. */
+    .hobby-wash {
+      animation: hobby-wash-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+
+    .hobby-rule {
+      animation: scale-x-in linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 26%;
+      transform-origin: 0 50%;
+    }
+
+    /* Único floreo de la sección (tarjeta de videojuegos). Nace invisible
+       (`opacity-0` en el marcado) y solo existe mientras la animación corre:
+       sin soporte no deja una banda fija en medio de la tarjeta. */
+    .hobby-scan {
+      animation: hobby-scan linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+
+/* Sin soporte de scroll-timeline la barra no tiene nada que medir:
+   se oculta en lugar de quedarse llena. */
+@supports not (animation-timeline: scroll(root block)) {
+  .scroll-progress {
+    display: none;
+  }
+}

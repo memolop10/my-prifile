@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+@import './styles/motion.css';
+
+/* El tema se controla con la clase .dark en <html>, no solo con el sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Tokens de color. Se definen como variables CSS para poder cambiarlos en
+   runtime con la clase .dark, y se exponen a Tailwind con @theme inline.
+   --------------------------------------------------------------------------- */
+:root {
+  --c-bg: #fbfbfd;
+  --c-surface: #ffffff;
+  --c-surface-2: #f4f5f8;
+  --c-border: #e3e5ec;
+  --c-fg: #0d1017;
+  --c-muted: #596273;
+  --c-accent: #2563eb;
+  --c-accent-fg: #ffffff;
+  --c-accent-soft: rgb(37 99 235 / 0.09);
+  --c-glow: rgb(37 99 235 / 0.16);
+}
+
+.dark {
+  --c-bg: #08090c;
+  --c-surface: #0f1117;
+  --c-surface-2: #151822;
+  --c-border: #222633;
+  --c-fg: #e9ebf2;
+  --c-muted: #99a1b3;
+  --c-accent: #5b8cff;
+  --c-accent-fg: #06080f;
+  --c-accent-soft: rgb(91 140 255 / 0.12);
+  --c-glow: rgb(91 140 255 / 0.22);
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-border: var(--c-border);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-soft: var(--c-accent-soft);
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--c-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Para que las anclas no queden debajo del header fijo. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Foco visible y consistente: requisito WCAG, y se nota en una revisión. */
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--c-accent);
+    color: var(--c-accent-fg);
+  }
+}
+
+@layer components {
+  /* Rejilla sutil de fondo, se desvanece hacia los bordes. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--c-border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--c-border) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      110deg,
+      var(--c-fg) 20%,
+      var(--c-accent) 50%,
+      var(--c-fg) 80%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer components {
+  /* -------------------------------------------------------------------------
+     Aficiones. Cada tarjeta inyecta `--hobby-light` / `--hobby-dark` por
+     `style`; aquí se elige cuál aplica según el tema, para que el resto del
+     componente pueda usar `--hobby` sin saber en qué tema está.
+     ------------------------------------------------------------------------- */
+  .hobby {
+    --hobby: var(--hobby-light);
+  }
+
+  .dark .hobby {
+    --hobby: var(--hobby-dark);
+  }
+
+  /* Lavado de color de la tarjeta. El alfa va en el propio gradiente y no en
+     `opacity`, porque `opacity` la reserva la animación de entrada. */
+  .hobby-wash {
+    background-image: radial-gradient(
+      ellipse 90% 80% at 0% 0%,
+      color-mix(in oklab, var(--hobby) 22%, transparent),
+      transparent 62%
+    );
+  }
+
+  /* Barrido del floreo: una banda que cruza la tarjeta al entrar. */
+  .hobby-scan {
+    background-image: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--hobby) 30%, transparent),
+      transparent
+    );
+  }
+
+  .hobby-chip {
+    border-color: color-mix(in oklab, var(--hobby) 32%, transparent);
+    background-color: color-mix(in oklab, var(--hobby) 8%, transparent);
+    color: var(--hobby);
+  }
+}
