@@ -12,7 +12,7 @@ Perfil: **Frontend Senior (React + TypeScript) con alcance fullstack.**
 | Animación | CSS scroll-driven + Motion en el hero | Nativo donde se puede, JS solo donde hace falta |
 | Idioma | Español, con el contenido aislado en `src/data/` | Pasar a ES/EN después no toca la interfaz |
 | Contacto | Sin backend (mailto) | Un formulario exige servicio externo y da poco a cambio |
-| Deploy | Vercel | Previews por rama y dominio en dos clics |
+| Deploy | Netlify | Previews por rama y dominio en dos clics; los proyectos ya están ahí |
 
 ## Orden de las secciones
 
@@ -28,22 +28,31 @@ la trayectoria convence más que un proyecto personal.
       con barra de progreso, tema persistido, sistema de movimiento, skip link.
 - [x] **Fase 2 — Contenido principal.** Hero con parallax por capas,
       Experiencia (timeline), Stack, IA en mi flujo de trabajo, footer.
-- [ ] **Fase 3 — Proyectos y cierre.** Sección de proyectos (hecha: Game
-      Library y Rick & Morty Explorer, con enlace al sitio y al repo), Sobre
+- [x] **Fase 3 — Proyectos y cierre.** Sección de proyectos (Game Library,
+      Rick & Morty Explorer y Pokédex, con enlace al sitio y al repo), Sobre
       mí, educación y certificaciones, Contacto, CV en PDF.
-- [ ] **Fase 4 — Pulido.** Responsive fino, accesibilidad WCAG, SEO e imagen
-      Open Graph, Vitest + Playwright, GitHub Actions, Lighthouse en verde.
-- [ ] **Fase 5 — Publicación.** Deploy en Vercel, dominio propio, analytics.
+- [ ] **Fase 4 — Pulido.** Hecho: imagen de Open Graph, Vitest + Testing
+      Library, GitHub Actions. Queda: responsive fino, auditoría WCAG y
+      Lighthouse en verde.
+- [x] **Fase 5 — Publicación.** Desplegado en Netlify
+      ([lopez-profile-frontend.netlify.app](https://lopez-profile-frontend.netlify.app)).
+      Queda dominio propio y analytics.
 
 ## Pendientes de Guillermo
 
-- [ ] **Foto de perfil** en `src/assets/`, y activarla en `src/data/profile.ts`
-      (`photo`). Mientras tanto se muestra un marcador con las iniciales.
-- [ ] **CV en PDF** en `public/CV-Guillermo-Lopez-Vargas-Frontend-Developer.pdf`
-      (el nombre exacto está en `profile.cvUrl`).
-- [ ] **Certificados**: los enlaces de Google Drive del CV son privados. Hay que
-      ponerlos en "cualquiera con el enlace" o no enlazarlos.
-- [ ] Borrar los restos de la plantilla de Vite (ver README).
+- [x] **Foto de perfil** en `src/assets/`, activada en `src/data/profile.ts`.
+- [x] **CV en PDF** en `public/CV-Guillermo-Lopez-Vargas.pdf` (el nombre exacto
+      está en `profile.cvUrl`).
+- [x] **Certificados**: los dos enlaces de Google Drive del CV ya abren sin
+      sesión.
+- [x] Borrados los restos de la plantilla de Vite.
+- [ ] **Métricas en los logros del CV.** Hoy todos los puntos empiezan por el
+      verbo y ninguno dice cuánto. Hacen falta los números reales para los
+      cuatro puestos recientes.
+- [ ] **Perfil de GitHub**: bio, enlace al sitio y fijar los cuatro repos que
+      importan. Solo se puede desde la interfaz web.
+- [ ] **Versión en inglés.** El contenido ya está aislado en `src/data/`; es lo
+      que abre el remoto fuera de México.
 
 ## Criterios de calidad
 
