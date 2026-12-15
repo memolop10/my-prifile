@@ -1,0 +1,36 @@
+# Lo mismo que corre en local antes de publicar, pero sin depender de que
+# alguien se acuerde. Node 22 es la versión que usa el deploy de Netlify.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Comprobación de tipos
+        run: npm run typecheck
+
+      - name: Pruebas
+        run: npm test
+
+      # El build va al final: si falla, ya sabemos que no es por tipos.
+      - name: Build
+        run: npm run build
