@@ -41,7 +41,7 @@ export const profile = {
   initials: 'GL',
 
   /** Coloca el PDF en `public/` con este nombre para que el botón funcione. */
-  cvUrl: '/CV-Guillermo-Lopez-Vargas-Frontend-Developer.pdf',
+  cvUrl: '/CV-Guillermo-Lopez-Vargas.pdf',
 
   links: [
     {
