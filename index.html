@@ -12,8 +12,13 @@
     />
     <meta name="author" content="Guillermo López Vargas" />
 
-    <!-- Open Graph / redes. La imagen se genera en la fase 4. -->
+    <!-- Open Graph: la tarjeta que arman LinkedIn, WhatsApp y Slack al pegar
+         el enlace. La imagen se genera con `npm run og` desde
+         `scripts/og-image.html`; su URL tiene que ser absoluta, porque los
+         scrapers no resuelven rutas relativas. -->
+    <link rel="canonical" href="https://lopez-profile-frontend.netlify.app/" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lopez-profile-frontend.netlify.app/" />
     <meta
       property="og:title"
       content="Guillermo López Vargas — Frontend Developer"
@@ -23,7 +28,21 @@
       content="7 años construyendo aplicaciones web para banca y seguros con React y TypeScript."
     />
     <meta property="og:locale" content="es_MX" />
+    <meta
+      property="og:image"
+      content="https://lopez-profile-frontend.netlify.app/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Guillermo López Vargas, Frontend Developer. React, TypeScript y JavaScript. 7 años en banca y seguros."
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://lopez-profile-frontend.netlify.app/og.png"
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
